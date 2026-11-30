@@ -154,21 +154,26 @@
 <script>
 /* ============================================================
  * 网站配置：name=名称，url=链接，icon=图标（emoji 或文字），bg=图标底色
+ 想要加配置直接复制括号内的内容加上括号复制在下一行就行
  * ============================================================ */
 const SITES = {
+  /* 常用工具 */
   fav: [
     { name: "百度",   url: "https://www.baidu.com",   icon: "🔍", bg: "#e8f3ff" },
-    { name: "哔哩哔哩", url: "https://www.bilibili.com", icon: "📺", bg: "#ffeef2" },
+    { name: "哔哩哔哩", url: "https://www.bilibili.com", icon: "📺", bg: "#ffeef2" }, 
     { name: "网易邮箱", url: "https://mail.163.com",  icon: "📧", bg: "#fff7e6" },
     { name: "微信网页版", url: "https://wx.qq.com",   icon: "💬", bg: "#ecf9ec" },
     { name: "网盘",   url: "https://pan.baidu.com",   icon: "☁️", bg: "#f0f0ff" },
+    { name: "学习通",   url: "https://i.chaoxing.com/base?t=1796019802048",   icon: "📕", bg: "#AFEEEE
   ],
+  /* 工具与学习 */
   tool: [
     { name: "高德地图", url: "https://www.amap.com",  icon: "🗺️", bg: "#e8f3ff" },
     { name: "翻译",   url: "https://translate.google.cn", icon: "🌐", bg: "#f3e8ff" },
     { name: "GitHub", url: "https://github.com",    icon: "🐙", bg: "#eeeeee" },
     { name: "知乎",   url: "https://www.zhihu.com",  icon: "📘", bg: "#e8f3ff" },
   ],
+  /* 娱乐消遣 */
   fun: [
     { name: "微博",   url: "https://weibo.com",      icon: "🔥", bg: "#fff0f0" },
     { name: "小红书", url: "https://www.xiaohongshu.com", icon: "📕", bg: "#ffeef2" },
@@ -178,7 +183,7 @@ const SITES = {
 
 /* 图片配置：src 填图片地址；留空则显示占位块。caption 为图片下方说明（可选） */
 const PHOTOS = [
-  { src: "", caption: "收藏图 1" },
+  { src: "assets/110.jpg", caption: "魔丸一个" },
   { src: "", caption: "收藏图 2" },
   { src: "", caption: "收藏图 3" },
   { src: "", caption: "收藏图 4" },
@@ -236,4 +241,3 @@ renderPhotos();
 </script>
 </body>
 </html>
-<!-- （注：内容由AI生成） -->

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的导航</title>
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --text:#1f2329;
+    --sub:#646a73;
+    --line:#e5e6eb;
+    --accent:#3370ff;
+    --shadow:0 2px 10px rgba(31,35,41,.08);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17181c;
+      --card:#23252b;
+      --text:#e8eaed;
+      --sub:#9aa0a6;
+      --line:#33363d;
+      --shadow:0 2px 10px rgba(0,0,0,.35);
+    }
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+  }
+  /* ===== 顶部导航 ===== */
+  header{
+    position:sticky;top:0;z-index:10;
+    background:var(--card);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{
+    max-width:1080px;margin:0 auto;
+    padding:14px 20px;
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .logo{font-size:20px;font-weight:700;letter-spacing:1px;}
+  .search{
+    flex:1;min-width:220px;display:flex;gap:8px;
+  }
+  .search input{
+    flex:1;padding:10px 14px;border:1px solid var(--line);
+    border-radius:10px;background:var(--bg);color:var(--text);
+    font-size:15px;outline:none;
+  }
+  .search input:focus{border-color:var(--accent);}
+  .search button{
+    padding:10px 18px;border:none;border-radius:10px;
+    background:var(--accent);color:#fff;font-size:15px;cursor:pointer;
+  }
+  /* ===== 主体 ===== */
+  main{max-width:1080px;margin:0 auto;padding:24px 20px 60px;}
+  section{margin-bottom:36px;}
+  .sec-title{
+    font-size:17px;font-weight:600;margin-bottom:16px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .sec-title .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:14px;
+  }
+  .site{
+    display:flex;align-items:center;gap:12px;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:14px;
+    text-decoration:none;color:var(--text);
+    box-shadow:var(--shadow);
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .site:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(31,35,41,.14);}
+  .icon{
+    width:42px;height:42px;border-radius:12px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;background:var(--bg);
+  }
+  .site .meta{min-width:0;}
+  .site .name{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .site .url{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  /* ===== 图片收藏 ===== */
+  .photos{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+    gap:14px;
+  }
+  .photo{
+    aspect-ratio:4/3;border-radius:var(--radius);
+    overflow:hidden;position:relative;
+    border:1px solid var(--line);box-shadow:var(--shadow);
+    background:var(--card);
+  }
+  .photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .photo .ph{
+    width:100%;height:100%;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:6px;color:#fff;font-size:13px;
+  }
+  .photo .ph .emo{font-size:28px;}
+  .hint{font-size:13px;color:var(--sub);margin-top:12px;line-height:1.7;}
+  footer{text-align:center;color:var(--sub);font-size:12px;padding:20px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="logo">🚀 我的导航</div>
+    <form class="search" id="searchForm">
+      <input type="text" id="searchInput" placeholder="搜索网页…" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+</header>
+
+<main>
+  <!-- 常用网址：在这里增删改链接 -->
+  <section>
+    <div class="sec-title"><span class="dot"></span>常用网站</div>
+    <div class="grid" id="favGrid"></div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="dot"></span>工具与学习</div>
+    <div class="grid" id="toolGrid"></div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="dot"></span>娱乐消遣</div>
+    <div class="grid" id="funGrid"></div>
+  </section>
+
+  <!-- 图片收藏：把 <img> 的 src 换成你的图片地址即可 -->
+  <section>
+    <div class="sec-title"><span class="dot"></span>图片收藏</div>
+    <div class="photos" id="photoGrid"></div>
+    <div class="hint">
+      💡 想换图片：把图片放进和本网页同一个目录的 <b>assets</b> 文件夹，再把下方配置里对应的 src 改成
+      <b>assets/图片名.jpg</b>；想多加几张，复制一条 photo 记录即可。
+    </div>
+  </section>
+</main>
+
+<footer>个人导航页 · 打开链接即可随时访问</footer>
+
+<script>
+/* ============================================================
+ * 网站配置：name=名称，url=链接，icon=图标（emoji 或文字），bg=图标底色
+ * ============================================================ */
+const SITES = {
+  fav: [
+    { name: "百度",   url: "https://www.baidu.com",   icon: "🔍", bg: "#e8f3ff" },
+    { name: "哔哩哔哩", url: "https://www.bilibili.com", icon: "📺", bg: "#ffeef2" },
+    { name: "网易邮箱", url: "https://mail.163.com",  icon: "📧", bg: "#fff7e6" },
+    { name: "微信网页版", url: "https://wx.qq.com",   icon: "💬", bg: "#ecf9ec" },
+    { name: "网盘",   url: "https://pan.baidu.com",   icon: "☁️", bg: "#f0f0ff" },
+  ],
+  tool: [
+    { name: "高德地图", url: "https://www.amap.com",  icon: "🗺️", bg: "#e8f3ff" },
+    { name: "翻译",   url: "https://translate.google.cn", icon: "🌐", bg: "#f3e8ff" },
+    { name: "GitHub", url: "https://github.com",    icon: "🐙", bg: "#eeeeee" },
+    { name: "知乎",   url: "https://www.zhihu.com",  icon: "📘", bg: "#e8f3ff" },
+  ],
+  fun: [
+    { name: "微博",   url: "https://weibo.com",      icon: "🔥", bg: "#fff0f0" },
+    { name: "小红书", url: "https://www.xiaohongshu.com", icon: "📕", bg: "#ffeef2" },
+    { name: "豆瓣",   url: "https://www.douban.com", icon: "🎬", bg: "#ecf9ec" },
+  ]
+};
+
+/* 图片配置：src 填图片地址；留空则显示占位块。caption 为图片下方说明（可选） */
+const PHOTOS = [
+  { src: "", caption: "收藏图 1" },
+  { src: "", caption: "收藏图 2" },
+  { src: "", caption: "收藏图 3" },
+  { src: "", caption: "收藏图 4" },
+  { src: "", caption: "收藏图 5" },
+  { src: "", caption: "收藏图 6" },
+];
+
+/* ===== 渲染逻辑（一般不用改） ===== */
+function renderSites(gridId, list) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = list.map(s => `
+    <a class="site" href="${s.url}" target="_blank" rel="noopener">
+      <div class="icon" style="background:${s.bg || 'var(--bg)'}">${s.icon}</div>
+      <div class="meta">
+        <div class="name">${s.name}</div>
+        <div class="url">${s.url.replace(/^https?:\/\//, "")}</div>
+      </div>
+    </a>
+  `).join("");
+}
+
+const PH_GRADIENTS = [
+  "linear-gradient(135deg,#667eea,#764ba2)",
+  "linear-gradient(135deg,#f093fb,#f5576c)",
+  "linear-gradient(135deg,#4facfe,#00f2fe)",
+  "linear-gradient(135deg,#43e97b,#38f9d7)",
+  "linear-gradient(135deg,#fa709a,#fee140)",
+  "linear-gradient(135deg,#30cfd0,#330867)",
+];
+
+function renderPhotos() {
+  const grid = document.getElementById("photoGrid");
+  grid.innerHTML = PHOTOS.map((p, i) => `
+    <div class="photo" title="${p.caption || ""}">
+      ${p.src
+        ? `<img src="${p.src}" alt="${p.caption || "图片"}">`
+        : `<div class="ph" style="background:${PH_GRADIENTS[i % PH_GRADIENTS.length]}">
+             <span class="emo">🖼️</span><span>${p.caption || "图片占位"}</span>
+           </div>`
+      }
+    </div>
+  `).join("");
+}
+
+document.getElementById("searchForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = document.getElementById("searchInput").value.trim();
+  if (q) window.open("https://www.baidu.com/s?wd=" + encodeURIComponent(q), "_blank");
+});
+
+renderSites("favGrid", SITES.fav);
+renderSites("toolGrid", SITES.tool);
+renderSites("funGrid", SITES.fun);
+renderPhotos();
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
